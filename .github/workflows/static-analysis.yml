@@ -1,0 +1,63 @@
+name: Static analysis
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Static analysis and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt -r requirements-analysis.txt
+
+      - name: 1. Black
+        run: bash scripts/check.sh black
+
+      - name: 2. Flake8
+        run: bash scripts/check.sh flake8
+
+      - name: 3. Cognitive complexity
+        run: bash scripts/check.sh complexity
+
+      - name: 4. Pyrefly
+        run: bash scripts/check.sh pyrefly
+
+      - name: 5. Vulture
+        run: bash scripts/check.sh vulture
+
+      - name: 6. Bandit
+        run: bash scripts/check.sh bandit
+
+      - name: 7. Pytest
+        run: bash scripts/check.sh pytest
+
+      - name: Publish job summary
+        run: cat static-analysis-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v7
+        with:
+          name: static-analysis-report
+          path: static-analysis-report.md
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+static-analysis-report.md
+server/*.log
+server/*.properties
+server/*.script
+server/*.lck
+server/*.data
+server/*.tmp/

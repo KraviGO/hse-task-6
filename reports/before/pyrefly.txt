@@ -1,0 +1,6 @@
+$ pyrefly check --config pyrefly.toml
+ INFO Checking project configured at `pyrefly.toml`
+`project-excludes`: [**/node_modules, **/__pycache__, **/venv/**/*, /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14, .venv/lib/python3.14/site-packages], ignore files [/Users/igorkravchenko/.gitignore]
+No Python files matched pattern `src`
+
+Код возврата: 1
